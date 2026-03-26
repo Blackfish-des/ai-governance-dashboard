@@ -9,6 +9,7 @@ export function GovernanceProvider({ children }) {
   const [clients, setClients] = useState([]);
   const [assessments, setAssessments] = useState([]);
   const [actions, setActions] = useState([]);
+  const [guideDeployments, setGuideDeployments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -16,18 +17,25 @@ export function GovernanceProvider({ children }) {
   useEffect(() => {
     async function loadAll() {
       try {
-        const [{ data: c, error: ce }, { data: a, error: ae }, { data: ac, error: ace }] =
-          await Promise.all([
+        const [
+          { data: c, error: ce },
+          { data: a, error: ae },
+          { data: ac, error: ace },
+          { data: gd, error: gde },
+        ] = await Promise.all([
             supabase.from('clients').select('*').order('created_at', { ascending: false }),
             supabase.from('assessments').select('*'),
             supabase.from('actions').select('*').order('created_at', { ascending: true }),
+            supabase.from('guide_deployments').select('*').order('created_at', { ascending: true }),
           ]);
         if (ce) throw ce;
         if (ae) throw ae;
         if (ace) throw ace;
+        if (gde) throw gde;
         setClients(c || []);
         setAssessments(a || []);
         setActions(ac || []);
+        setGuideDeployments(gd || []);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -67,6 +75,7 @@ export function GovernanceProvider({ children }) {
     setClients((prev) => prev.filter((c) => c.id !== id));
     setAssessments((prev) => prev.filter((a) => a.client_id !== id));
     setActions((prev) => prev.filter((a) => a.client_id !== id));
+    setGuideDeployments((prev) => prev.filter((g) => g.client_id !== id));
   }, []);
 
   // ── Assessments ───────────────────────────────────────────────────────────
@@ -171,6 +180,41 @@ export function GovernanceProvider({ children }) {
     setActions((prev) => prev.filter((a) => a.id !== id));
   }, []);
 
+  // ── Guide Deployments ─────────────────────────────────────────────────────
+  const deployGuide = useCallback(async (clientId, slug, notes = '') => {
+    const { data, error } = await supabase
+      .from('guide_deployments')
+      .insert({ client_id: clientId, guide_slug: slug, status: 'pending', notes })
+      .select()
+      .single();
+    if (error) throw error;
+    setGuideDeployments((prev) => [...prev, data]);
+    return data;
+  }, []);
+
+  const updateGuideDeployment = useCallback(async (id, fields) => {
+    const { data, error } = await supabase
+      .from('guide_deployments')
+      .update(fields)
+      .eq('id', id)
+      .select()
+      .single();
+    if (error) throw error;
+    setGuideDeployments((prev) => prev.map((g) => (g.id === id ? data : g)));
+    return data;
+  }, []);
+
+  const removeGuideDeployment = useCallback(async (id) => {
+    const { error } = await supabase.from('guide_deployments').delete().eq('id', id);
+    if (error) throw error;
+    setGuideDeployments((prev) => prev.filter((g) => g.id !== id));
+  }, []);
+
+  const getClientDeployments = useCallback(
+    (clientId) => guideDeployments.filter((g) => g.client_id === clientId),
+    [guideDeployments]
+  );
+
   // ── Selectors ─────────────────────────────────────────────────────────────
   const getClientAssessments = useCallback(
     (clientId) => assessments.filter((a) => a.client_id === clientId),
@@ -204,6 +248,7 @@ export function GovernanceProvider({ children }) {
         clients,
         assessments,
         actions,
+        guideDeployments,
         loading,
         error,
         addClient,
@@ -214,6 +259,10 @@ export function GovernanceProvider({ children }) {
         addAction,
         updateAction,
         deleteAction,
+        deployGuide,
+        updateGuideDeployment,
+        removeGuideDeployment,
+        getClientDeployments,
         getClientAssessments,
         getClientActions,
         getClientDimensionScore,

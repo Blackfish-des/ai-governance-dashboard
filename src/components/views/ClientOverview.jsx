@@ -24,6 +24,7 @@ export default function ClientOverview() {
     getClientDimensionScore,
     getClientOverallScore,
     getClientActions,
+    getClientDeployments,
   } = useGovernance();
 
   const client = clients.find((c) => c.id === id);
@@ -40,6 +41,8 @@ export default function ClientOverview() {
 
   const overall = getClientOverallScore(client.id);
   const allActions = getClientActions(client.id);
+  const deployments = getClientDeployments(client.id);
+  const deployedCount = deployments.filter((d) => d.status === 'deployed' || d.status === 'completed').length;
 
   // Radar chart data
   const radarData = DIMENSIONS.map((d) => ({
@@ -55,6 +58,26 @@ export default function ClientOverview() {
         <Link to="/clients" className="hover:text-brand-navy">Clients</Link>
         <span>/</span>
         <span className="text-brand-navy font-medium">{client.name}</span>
+        <div className="ml-auto flex items-center gap-2">
+          <button
+            onClick={() => navigate(`/clients/${client.id}/guides`)}
+            className="text-xs font-semibold text-brand-navy border border-brand-navy rounded-lg px-3 py-1 hover:bg-brand-navy hover:text-white transition-colors"
+          >
+            Guides →
+          </button>
+          <button
+            onClick={() => navigate(`/clients/${client.id}/project`)}
+            className="text-xs font-semibold text-brand-navy border border-brand-navy rounded-lg px-3 py-1 hover:bg-brand-navy hover:text-white transition-colors"
+          >
+            Project plan →
+          </button>
+          <button
+            onClick={() => navigate(`/clients/${client.id}/report`)}
+            className="text-xs font-semibold text-brand-teal border border-brand-teal rounded-lg px-3 py-1 hover:bg-brand-teal hover:text-white transition-colors"
+          >
+            Export report →
+          </button>
+        </div>
       </nav>
 
       {/* Client header */}
@@ -78,6 +101,9 @@ export default function ClientOverview() {
                 >
                   {client.contact_email}
                 </a>
+              )}
+              {deployedCount > 0 && (
+                <span className="text-xs text-mid-grey">{deployedCount} guide{deployedCount !== 1 ? 's' : ''} deployed</span>
               )}
             </div>
           </div>

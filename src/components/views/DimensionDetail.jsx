@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useGovernance } from '../../context/GovernanceContext';
 import { QUESTIONS, getDimension } from '../../data/questions';
 import { MATURITY_LEVELS } from '../../utils/scoring';
+import { getActionSteps } from '../../utils/actionHelpers';
 import MaturityLabel from '../shared/MaturityLabel';
 import Modal from '../shared/Modal';
 import ConfirmDialog from '../shared/ConfirmDialog';
@@ -161,6 +162,31 @@ export default function DimensionDetail() {
   const [notes, setNotes] = useState({});
   const [actionForm, setActionForm] = useState({ open: false, data: null });
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [expanded, setExpanded] = useState(new Set());
+
+  const toggleExpanded = (id) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const handleStepToggle = (action, stepKey) => {
+    const steps = getActionSteps(action);
+    const current = action.completed_steps || [];
+    const next = current.includes(stepKey)
+      ? current.filter((k) => k !== stepKey)
+      : [...current, stepKey];
+
+    let newStatus = action.status;
+    if (next.length === steps.length && steps.length > 0) newStatus = 'done';
+    else if (next.length > 0 && action.status === 'todo') newStatus = 'in-progress';
+    else if (next.length < steps.length && action.status === 'done') newStatus = 'in-progress';
+
+    updateAction(action.id, { completed_steps: next, status: newStatus });
+  };
 
   const getAssessment = (qid) =>
     allAssessments.find((a) => a.dimension === dimNum && a.question_id === qid);
@@ -339,48 +365,100 @@ export default function DimensionDetail() {
                     {q.id.toUpperCase()} — {q.text.split(':')[0]}
                   </div>
                   <div className="space-y-2">
-                    {qActions.map((action) => (
-                      <div
-                        key={action.id}
-                        className="bg-white rounded-xl border border-gray-200 p-4 flex items-start gap-4"
-                      >
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-sm font-semibold text-brand-navy">
-                              {action.title}
-                            </span>
-                            {action.is_custom && (
-                              <span className="text-xs bg-purple-50 text-purple-600 font-medium px-1.5 py-0.5 rounded">
-                                Custom
-                              </span>
-                            )}
+                    {qActions.map((action) => {
+                      const steps = getActionSteps(action);
+                      const completedSteps = action.completed_steps || [];
+                      const isExpanded = expanded.has(action.id);
+                      return (
+                        <div
+                          key={action.id}
+                          className="bg-white rounded-xl border border-gray-200 overflow-hidden"
+                        >
+                          <div className="p-4 flex items-start gap-4">
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-sm font-semibold text-brand-navy">
+                                  {action.title}
+                                </span>
+                                {action.is_custom && (
+                                  <span className="text-xs bg-purple-50 text-purple-600 font-medium px-1.5 py-0.5 rounded">
+                                    Custom
+                                  </span>
+                                )}
+                                {steps.length > 0 && (
+                                  <span className="text-xs bg-gray-100 text-gray-500 font-medium px-1.5 py-0.5 rounded">
+                                    {completedSteps.length}/{steps.length} steps
+                                  </span>
+                                )}
+                              </div>
+                              {action.description && (
+                                <p className="text-xs text-mid-grey mt-1 leading-relaxed">
+                                  {action.description}
+                                </p>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <StatusPill
+                                status={action.status}
+                                onClick={() => cycleStatus(action)}
+                              />
+                              {(steps.length > 0 || action.is_custom) && (
+                                <button
+                                  onClick={() => toggleExpanded(action.id)}
+                                  className="text-xs text-mid-grey hover:text-brand-navy p-1"
+                                  title={isExpanded ? 'Collapse' : 'Expand run sheet'}
+                                >
+                                  {isExpanded ? '▲' : '▼'}
+                                </button>
+                              )}
+                              <button
+                                onClick={() => openEditAction(action)}
+                                className="text-xs text-mid-grey hover:text-brand-navy"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                onClick={() => setDeleteTarget(action)}
+                                className="text-xs text-red-400 hover:text-red-600"
+                              >
+                                Delete
+                              </button>
+                            </div>
                           </div>
-                          {action.description && (
-                            <p className="text-xs text-mid-grey mt-1 leading-relaxed">
-                              {action.description}
-                            </p>
+                          {isExpanded && (
+                            <div className="border-t border-gray-100 bg-gray-50 px-4 py-3">
+                              {action.is_custom ? (
+                                <p className="text-xs text-mid-grey italic">No run sheet for custom actions.</p>
+                              ) : steps.length === 0 ? (
+                                <p className="text-xs text-mid-grey italic">No steps defined.</p>
+                              ) : (
+                                <ol className="space-y-2">
+                                  {steps.map((step) => {
+                                    const checked = completedSteps.includes(step.key);
+                                    return (
+                                      <li key={step.key} className="flex items-start gap-2.5">
+                                        <input
+                                          type="checkbox"
+                                          checked={checked}
+                                          onChange={() => handleStepToggle(action, step.key)}
+                                          className="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-teal accent-brand-teal shrink-0 cursor-pointer"
+                                        />
+                                        <div>
+                                          <p className={`text-xs font-semibold ${checked ? 'line-through text-gray-400' : 'text-brand-navy'}`}>
+                                            {step.title}
+                                          </p>
+                                          <p className="text-xs text-mid-grey mt-0.5 leading-relaxed">{step.body}</p>
+                                        </div>
+                                      </li>
+                                    );
+                                  })}
+                                </ol>
+                              )}
+                            </div>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <StatusPill
-                            status={action.status}
-                            onClick={() => cycleStatus(action)}
-                          />
-                          <button
-                            onClick={() => openEditAction(action)}
-                            className="text-xs text-mid-grey hover:text-brand-navy"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            onClick={() => setDeleteTarget(action)}
-                            className="text-xs text-red-400 hover:text-red-600"
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               );
@@ -389,39 +467,56 @@ export default function DimensionDetail() {
             {/* Custom actions not tied to a specific question shown at bottom */}
             {allActions
               .filter((a) => !questions.find((q) => q.id === a.question_id))
-              .map((action) => (
-                <div
-                  key={action.id}
-                  className="bg-white rounded-xl border border-gray-200 p-4 flex items-start gap-4"
-                >
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-brand-navy">{action.title}</span>
-                      <span className="text-xs bg-purple-50 text-purple-600 font-medium px-1.5 py-0.5 rounded">
-                        Custom
-                      </span>
+              .map((action) => {
+                const isExpanded = expanded.has(action.id);
+                return (
+                  <div
+                    key={action.id}
+                    className="bg-white rounded-xl border border-gray-200 overflow-hidden"
+                  >
+                    <div className="p-4 flex items-start gap-4">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-semibold text-brand-navy">{action.title}</span>
+                          <span className="text-xs bg-purple-50 text-purple-600 font-medium px-1.5 py-0.5 rounded">
+                            Custom
+                          </span>
+                        </div>
+                        {action.description && (
+                          <p className="text-xs text-mid-grey mt-1">{action.description}</p>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <StatusPill status={action.status} onClick={() => cycleStatus(action)} />
+                        <button
+                          onClick={() => toggleExpanded(action.id)}
+                          className="text-xs text-mid-grey hover:text-brand-navy p-1"
+                          title={isExpanded ? 'Collapse' : 'Expand'}
+                        >
+                          {isExpanded ? '▲' : '▼'}
+                        </button>
+                        <button
+                          onClick={() => openEditAction(action)}
+                          className="text-xs text-mid-grey hover:text-brand-navy"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => setDeleteTarget(action)}
+                          className="text-xs text-red-400 hover:text-red-600"
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </div>
-                    {action.description && (
-                      <p className="text-xs text-mid-grey mt-1">{action.description}</p>
+                    {isExpanded && (
+                      <div className="border-t border-gray-100 bg-gray-50 px-4 py-3">
+                        <p className="text-xs text-mid-grey italic">No run sheet for custom actions.</p>
+                      </div>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <StatusPill status={action.status} onClick={() => cycleStatus(action)} />
-                    <button
-                      onClick={() => openEditAction(action)}
-                      className="text-xs text-mid-grey hover:text-brand-navy"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => setDeleteTarget(action)}
-                      className="text-xs text-red-400 hover:text-red-600"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
           </div>
         )}
       </section>

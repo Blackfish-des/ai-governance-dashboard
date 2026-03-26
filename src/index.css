@@ -18,4 +18,5 @@ html {
   nav, .no-print { display: none !important; }
   body { background: white; }
   .print-page { padding: 24px; }
+  .page-break { page-break-before: always; }
 }
