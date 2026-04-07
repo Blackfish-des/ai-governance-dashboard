@@ -538,4 +538,214 @@ export const RECOMMENDED_ACTIONS = {
       ],
     },
   ],
+
+  // ── Australian-specific questions ─────────────────────────────────────────
+
+  // D1Q7 — Privacy Impact Assessment
+  d1q7: [
+    {
+      title: 'Conduct Privacy Impact Assessments for all AI agents',
+      description:
+        'Complete a Privacy Impact Assessment (PIA) for each agent that handles personal information, aligned to the Australian Privacy Act 1988 (APP 1, 3, 11) and the OAIC PIA Guide.',
+      steps: [
+        { key: 's1', title: 'Identify agents handling personal information', body: 'Review your agent inventory and flag every agent that collects, uses, stores, or discloses personal information as defined under the Privacy Act 1988.' },
+        { key: 's2', title: 'Map data flows for flagged agents', body: 'For each flagged agent, produce a data flow diagram showing what personal information is collected, where it comes from, where it goes, and how long it is retained.' },
+        { key: 's3', title: 'Conduct the PIA', body: 'Using the OAIC PIA Guide, assess privacy risks for each agent. Document identified risks, their likelihood and impact, and proposed mitigations.' },
+        { key: 's4', title: 'Obtain sign-off and schedule review', body: 'Have the PIA reviewed by your privacy officer or legal counsel. Obtain formal sign-off and schedule the next review (annually or upon material change to the agent).' },
+      ],
+    },
+    {
+      title: 'Register AI systems with data protection officer',
+      description:
+        'Establish a central register of all AI systems that handle personal information and ensure your privacy officer has visibility and sign-off authority over new deployments.',
+      steps: [
+        { key: 's1', title: 'Create the AI-personal-data register', body: 'Build a register listing every AI system that handles personal information, including agent name, data categories, legal basis, retention period, and PIA status.' },
+        { key: 's2', title: 'Define DPO review gate', body: 'Establish a mandatory review gate requiring privacy officer sign-off before any new AI system handling personal data is deployed to production.' },
+        { key: 's3', title: 'Communicate the process', body: 'Publish the register and review process to all AI developers and project owners so they know to engage the privacy officer early.' },
+        { key: 's4', title: 'Schedule quarterly register reviews', body: 'Put a recurring quarterly review in the privacy officer\'s calendar to check that all entries are current and that new deployments have been captured.' },
+      ],
+    },
+  ],
+
+  // D1Q8 — Bias & Fairness Assessment
+  d1q8: [
+    {
+      title: 'Conduct algorithmic bias assessments across AI deployments',
+      description:
+        'Assess all AI systems for algorithmic bias against protected attributes under Australian anti-discrimination law, aligned to APS AI Ethics Principle 3 (Fairness) and the DISR Responsible AI Framework.',
+      steps: [
+        { key: 's1', title: 'Identify protected attributes in scope', body: 'List the protected attributes relevant to your AI deployments under Australian law: race, sex, age, disability, national origin, religion, pregnancy, and others applicable in your jurisdiction.' },
+        { key: 's2', title: 'Analyse training data and outputs for bias', body: 'For each AI system, analyse training data composition and output distributions across protected attribute groups. Use fairness metrics (e.g. demographic parity, equalised odds) appropriate to the use case.' },
+        { key: 's3', title: 'Document findings and mitigations', body: 'Record the bias assessment findings, severity ratings, and proposed mitigations (e.g. data rebalancing, model retraining, output monitoring, human review gates for high-impact decisions).' },
+        { key: 's4', title: 'Implement mitigations and set monitoring cadence', body: 'Execute agreed mitigations and establish ongoing monitoring to detect bias drift. Define thresholds that trigger re-assessment.' },
+      ],
+    },
+    {
+      title: 'Establish fairness review board for high-impact AI decisions',
+      description:
+        'Create a cross-functional fairness review process for AI systems that make or influence decisions with material impact on individuals, particularly in regulated sectors.',
+      steps: [
+        { key: 's1', title: 'Identify high-impact AI decision points', body: 'Map all AI systems that influence decisions affecting employment, credit, housing, healthcare, insurance, or government services. These are the highest-risk areas for discriminatory outcomes.' },
+        { key: 's2', title: 'Form a fairness review panel', body: 'Assemble a cross-functional panel including legal, HR, risk, and relevant subject matter experts. Include diverse perspectives to reduce groupthink.' },
+        { key: 's3', title: 'Define review criteria and cadence', body: 'Agree on the fairness criteria and evidence the panel will assess, the frequency of reviews, and the escalation path when potential discrimination is identified.' },
+        { key: 's4', title: 'Document decisions and track remediation', body: 'Keep minutes of all fairness reviews, record decisions made, and track any remediation actions to closure.' },
+      ],
+    },
+  ],
+
+  // D2Q6 — Contestability Mechanism
+  d2q6: [
+    {
+      title: 'Implement an AI decision contestation process',
+      description:
+        'Build a formal mechanism for individuals to contest AI-influenced decisions, satisfying APS AI Ethics Principle 7 (Contestability), DISR Contestable requirements, and Privacy Act APP 12 (access rights).',
+      steps: [
+        { key: 's1', title: 'Map AI-influenced decisions that affect individuals', body: 'Identify all points in your operations where AI outputs materially influence decisions about individuals. These are the decision points that require a contestation pathway.' },
+        { key: 's2', title: 'Design the contestation process', body: 'Draft a process specifying: how individuals are notified of AI-influenced decisions, how they can request a review, who conducts the review, timeframes, and what remedies are available.' },
+        { key: 's3', title: 'Implement intake and tracking', body: 'Set up a channel (form, email alias, or portal) for receiving contestation requests. Build a tracking system to manage requests through to resolution.' },
+        { key: 's4', title: 'Publish and test the process', body: 'Add the contestation process to your privacy policy and customer-facing documentation. Test it end-to-end with a simulated request before going live.' },
+      ],
+    },
+    {
+      title: 'Train staff on contestation rights and obligations',
+      description:
+        'Ensure staff handling AI-influenced decisions understand individuals\' contestation rights under Australian law and know how to respond to contestation requests.',
+      steps: [
+        { key: 's1', title: 'Develop training content', body: 'Create training material covering: individuals\' rights to contest AI decisions under Australian law, your organisation\'s contestation process, common scenarios, and escalation procedures.' },
+        { key: 's2', title: 'Deliver training to relevant staff', body: 'Run training for all staff who handle AI-influenced decisions or respond to individual inquiries. Record completion.' },
+        { key: 's3', title: 'Brief leadership', body: 'Provide a summary briefing to management on the contestation obligations and the organisation\'s exposure if the process fails.' },
+        { key: 's4', title: 'Schedule refresher training', body: 'Put a recurring annual refresher in place and trigger ad hoc training if the AI system or regulatory requirements change.' },
+      ],
+    },
+  ],
+
+  // D2Q7 — APS Mandatory Assessment
+  d2q7: [
+    {
+      title: 'Complete APS AI mandatory impact assessment',
+      description:
+        'For public sector organisations, complete the mandatory AI impact assessment required under APS policy ahead of the 2026 compliance deadline.',
+      steps: [
+        { key: 's1', title: 'Inventory all AI systems in scope', body: 'Identify every AI system used by your agency that falls within the APS mandatory assessment scope. Reference the DISR definition of \'AI system\' to ensure completeness.' },
+        { key: 's2', title: 'Apply the APS AI assessment template', body: 'Use the official APS AI impact assessment template (published by DISR/APSC). Complete an assessment for each in-scope system.' },
+        { key: 's3', title: 'Obtain internal approvals', body: 'Route completed assessments through your agency\'s governance process for review and approval at the appropriate seniority level.' },
+        { key: 's4', title: 'Register and report', body: 'Submit completed assessments to the relevant APS registry or reporting mechanism. Note the review date for each assessment.' },
+      ],
+    },
+    {
+      title: 'Align AI governance policy to APS mandatory framework',
+      description:
+        'Review and update your internal AI governance policy to ensure it satisfies all APS mandatory requirements, creating a defensible compliance position ahead of 2026.',
+      steps: [
+        { key: 's1', title: 'Gap analysis against APS requirements', body: 'Map your existing AI governance policy against the APS AI Ethics Principles (8) and DISR Responsible AI Framework (8 criteria). Identify gaps.' },
+        { key: 's2', title: 'Update the policy', body: 'Revise the policy to close identified gaps. Have legal and risk review the revised draft.' },
+        { key: 's3', title: 'Obtain sign-off', body: 'Get formal sign-off at the appropriate seniority level (SES or equivalent). Record the approval.' },
+        { key: 's4', title: 'Communicate and train', body: 'Publish the updated policy and deliver awareness training to all staff who develop, procure, or use AI systems.' },
+      ],
+    },
+  ],
+
+  // D3Q7 — Explainability
+  d3q7: [
+    {
+      title: 'Build explainability capability for AI-influenced decisions',
+      description:
+        'Implement the technical capability to generate plain-language explanations of AI decisions, satisfying APS AI Ethics Principle 6 (Transparency & Explainability) and DISR Explainable requirements.',
+      steps: [
+        { key: 's1', title: 'Identify decisions requiring explanation', body: 'Map all AI outputs that influence decisions affecting individuals or that are subject to regulatory scrutiny. These require explainability capability.' },
+        { key: 's2', title: 'Select an explainability approach', body: 'Choose an appropriate method: local explanations (e.g. SHAP/LIME for ML), natural-language rationale generation for LLM-based systems, or simplified decision rules. Match the method to the audience.' },
+        { key: 's3', title: 'Implement and test explanations', body: 'Build the explanation generation capability into the AI system. Test that explanations are accurate, understandable to a non-technical audience, and do not expose sensitive model internals.' },
+        { key: 's4', title: 'Document the explainability approach', body: 'Write up the explainability method, its limitations, and the governance process for reviewing explanations. Include this in your AI system documentation.' },
+      ],
+    },
+    {
+      title: 'Create public-facing AI transparency statement',
+      description:
+        'Publish a plain-language transparency statement disclosing how AI is used in your organisation, aligned to APS AI Ethics Principle 6 and DISR Transparent requirements.',
+      steps: [
+        { key: 's1', title: 'Draft the transparency statement', body: 'Write a plain-language statement covering: what AI systems you use, what decisions they influence, what data they use, and what safeguards are in place.' },
+        { key: 's2', title: 'Review with legal and comms', body: 'Have legal confirm the statement does not create unintended liability and have communications review it for clarity and tone.' },
+        { key: 's3', title: 'Publish on website and in relevant documents', body: 'Post the statement on your website and reference it in your privacy policy and any terms of service that govern AI-influenced interactions.' },
+        { key: 's4', title: 'Schedule annual review', body: 'Set a recurring annual review to update the statement when AI systems or governance arrangements change.' },
+      ],
+    },
+  ],
+
+  // D3Q8 — Data Sovereignty
+  d3q8: [
+    {
+      title: 'Audit AI data flows for Australian sovereignty compliance',
+      description:
+        'Identify all cross-border data transfers in AI workflows and ensure each is covered by appropriate safeguards under the Privacy Act 1988 (APP 6, APP 8).',
+      steps: [
+        { key: 's1', title: 'Map all cross-border data transfers in AI workflows', body: 'Identify every point where personal information leaves Australia as part of an AI workflow — including API calls to overseas LLM providers, cloud storage, and third-party analytics.' },
+        { key: 's2', title: 'Assess each transfer against APP 6 / APP 8', body: 'For each transfer, confirm the legal basis under the Privacy Act (e.g. contractual safeguards, consent, necessity). Flag transfers with no clear legal basis.' },
+        { key: 's3', title: 'Put contractual safeguards in place', body: 'For flagged transfers, negotiate data processing agreements with overseas vendors that require them to handle data to Australian Privacy Principles standard.' },
+        { key: 's4', title: 'Document and monitor', body: 'Record all cross-border transfers in your AI data register. Monitor for new transfers created by updates to AI workflows or vendor changes.' },
+      ],
+    },
+    {
+      title: 'Evaluate sovereign AI infrastructure options',
+      description:
+        'Assess whether sensitive AI workloads should be migrated to Australian-hosted infrastructure to eliminate cross-border data transfer risk.',
+      steps: [
+        { key: 's1', title: 'Classify AI workloads by data sensitivity', body: 'Review each AI workload and classify by data sensitivity (public, internal, sensitive, highly sensitive). Identify workloads involving data that should not leave Australia.' },
+        { key: 's2', title: 'Identify Australian-hosted alternatives', body: 'Research Australian-hosted AI infrastructure options (e.g. Australian cloud regions of major providers, sovereign AI platforms) that could host sensitive workloads.' },
+        { key: 's3', title: 'Cost-benefit analysis', body: 'Compare the cost and capability of Australian-hosted options against current overseas-hosted arrangements. Factor in regulatory risk reduction as a benefit.' },
+        { key: 's4', title: 'Migration plan for in-scope workloads', body: 'For workloads identified for migration, produce a migration plan with timeline, resource requirements, and a test plan to verify no data is lost or exposed during migration.' },
+      ],
+    },
+  ],
+
+  // D4Q6 — Vulnerable User Protections
+  d4q6: [
+    {
+      title: 'Implement additional safeguards for vulnerable user interactions',
+      description:
+        'Design and deploy additional protections when AI systems interact with vulnerable populations, per APS AI Ethics Principles 1 & 2 and relevant welfare legislation.',
+      steps: [
+        { key: 's1', title: 'Identify vulnerable population interaction points', body: 'Map all points in your AI-assisted workflows where the system may interact with elderly users, people with disability, people experiencing mental health crises, or First Nations communities.' },
+        { key: 's2', title: 'Define additional safeguards for each interaction type', body: 'For each identified interaction type, design appropriate safeguards — e.g. mandatory human escalation, simplified language modes, cultural safety protocols, opt-out pathways.' },
+        { key: 's3', title: 'Co-design with community representatives', body: 'Where possible, involve representatives of the relevant communities in designing safeguards. This is especially important for First Nations communities — follow free, prior and informed consent principles.' },
+        { key: 's4', title: 'Test, deploy, and monitor', body: 'Test safeguards with representative users. Deploy with monitoring to detect when safeguards may be failing or when new interaction patterns emerge.' },
+      ],
+    },
+    {
+      title: 'Conduct cultural safety review of AI deployments',
+      description:
+        'Assess AI systems for cultural safety risks, particularly regarding First Nations communities, aligned to APS AI Ethics Principles 1, 2, and 3.',
+      steps: [
+        { key: 's1', title: 'Engage First Nations advisors', body: 'Identify and engage qualified First Nations advisors to review AI systems for cultural safety risks, data sovereignty concerns, and potential for harm to communities.' },
+        { key: 's2', title: 'Review training data for cultural bias', body: 'Assess whether training data adequately represents First Nations perspectives and whether it may encode harmful stereotypes or omit culturally significant context.' },
+        { key: 's3', title: 'Document cultural safety risks and mitigations', body: 'Record identified risks and agreed mitigations. Include the cultural safety review in your formal AI impact assessment documentation.' },
+        { key: 's4', title: 'Establish ongoing cultural safety oversight', body: 'Put a recurring cultural safety review in place, involving First Nations advisors, for any AI system with material community impact.' },
+      ],
+    },
+  ],
+
+  // D4Q7 — Environmental & Societal Wellbeing
+  d4q7: [
+    {
+      title: 'Assess environmental impact of AI deployments',
+      description:
+        'Document and mitigate the environmental footprint of AI systems, per APS AI Ethics Principle 1 (Human, societal and environmental wellbeing).',
+      steps: [
+        { key: 's1', title: 'Estimate energy consumption of AI systems', body: 'Calculate or estimate the energy consumption of each significant AI system, including inference and training workloads. Use vendor-provided carbon calculators where available.' },
+        { key: 's2', title: 'Identify optimisation opportunities', body: 'Identify opportunities to reduce energy consumption: model distillation, inference batching, right-sizing compute, scheduling intensive tasks during low-carbon grid periods.' },
+        { key: 's3', title: 'Set reduction targets', body: 'Set measurable energy/emissions reduction targets for AI workloads, aligned to your organisation\'s broader sustainability commitments.' },
+        { key: 's4', title: 'Report in sustainability disclosures', body: 'Include AI energy consumption in your organisation\'s sustainability reporting and disclose it transparently to stakeholders.' },
+      ],
+    },
+    {
+      title: 'Conduct societal impact assessment for high-reach AI systems',
+      description:
+        'Assess the broader societal implications of AI systems that operate at scale or in sensitive domains, per APS AI Ethics Principle 1.',
+      steps: [
+        { key: 's1', title: 'Identify high-reach or high-sensitivity AI systems', body: 'Flag AI systems that operate at large scale, influence public discourse, affect access to essential services, or operate in sensitive domains (health, justice, welfare).' },
+        { key: 's2', title: 'Conduct a societal impact assessment', body: 'For each flagged system, assess potential positive and negative societal impacts: economic effects, effects on employment, impacts on access and equity, and risks of misuse at scale.' },
+        { key: 's3', title: 'Engage affected stakeholders', body: 'Where significant societal impacts are identified, engage representative stakeholders to validate the assessment and co-design mitigations.' },
+        { key: 's4', title: 'Document and review', body: 'Document the societal impact assessment and schedule a review whenever the system\'s scale or use case changes materially.' },
+      ],
+    },
+  ],
 };

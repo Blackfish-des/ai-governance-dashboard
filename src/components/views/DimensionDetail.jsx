@@ -4,9 +4,30 @@ import { useGovernance } from '../../context/GovernanceContext';
 import { QUESTIONS, getDimension } from '../../data/questions';
 import { MATURITY_LEVELS } from '../../utils/scoring';
 import { getActionSteps } from '../../utils/actionHelpers';
+import { getFrameworks } from '../../data/australianFrameworks';
 import MaturityLabel from '../shared/MaturityLabel';
 import Modal from '../shared/Modal';
 import ConfirmDialog from '../shared/ConfirmDialog';
+
+// ── Framework badge strip ────────────────────────────────────────────────────
+function FrameworkBadges({ keys = [] }) {
+  const frameworks = getFrameworks(keys);
+  if (frameworks.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5 mt-2">
+      {frameworks.map((f) => (
+        <span
+          key={f.code}
+          title={f.fullName}
+          className="inline-block text-xs font-semibold px-2 py-0.5 rounded-full cursor-default"
+          style={{ backgroundColor: f.bg, color: f.text, border: `1px solid ${f.text}30` }}
+        >
+          {f.code}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 // ── Score button strip ──────────────────────────────────────────────────────
 function ScoreButtons({ currentScore, onScore }) {
@@ -277,7 +298,7 @@ export default function DimensionDetail() {
         </div>
         <h1 className="text-xl font-bold">{dim.label}</h1>
         <p className="text-sm opacity-75 mt-1">
-          Singapore IMDA Model AI Governance Framework for Agentic AI (2026)
+          APS AI Ethics Principles · DISR Responsible AI Framework · ISO/IEC 42001 · Australian Privacy Act 1988
         </p>
       </div>
 
@@ -301,6 +322,7 @@ export default function DimensionDetail() {
                     {assessment?.score && (
                       <MaturityLabel score={assessment.score} size="sm" />
                     )}
+                    <FrameworkBadges keys={q.frameworks || []} />
                   </div>
                 </div>
 
